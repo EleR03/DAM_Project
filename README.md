@@ -665,4 +665,10 @@ Executarea testelor:
 mvn clean test
 ```
 
+### Organizarea și documentarea Sprintului 4 în Trello
+
+Pentru o mai bună organizare și urmărire a activităților, taskurile aferente Sprintului 4 au fost centralizate și documentate în Trello, sub formă de carduri individuale, grupate în funcție de funcționalitățile implementate.
+
+**Board Trello:** https://trello.com/b/zNyWHhQs/sprint-4-rest-api
+
 **Rezultatul Sprintului 4:** backend-ul a fost extins cu un API REST pentru gestionarea evenimentelor și a fluxului de ticketing, cu serializare JSON, tratarea centralizată a excepțiilor și teste dedicate serviciilor REST.
