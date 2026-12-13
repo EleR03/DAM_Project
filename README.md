@@ -556,3 +556,113 @@ Planificarea, urmărirea task-urilor și colaborarea din cadrul echipei pentru *
 
 ## Ce rămâne pentru sprinturile următoare
 - Controllere REST, RBAC pe server, Stripe + webhook, Redis, React.
+
+---
+# Sprint 4 – Implementarea REST API
+
+În cadrul Sprintului 4 a fost realizată expunerea funcționalităților backend prin intermediul serviciilor REST, utilizând Spring MVC și serializarea JSON.
+
+### 1. Modelul DTO și serializarea JSON
+
+- A fost implementată clasa `EventDTOFactory`, responsabilă de transformarea entităților `Event` în obiecte DTO.
+- A fost definită interfața `IEventDTOFactory`.
+- Au fost utilizate adnotările Jackson pentru controlul serializării relațiilor dintre entități:
+  - `@JsonManagedReference`
+  - `@JsonBackReference`
+  - `@JsonIgnoreProperties`
+  - `@JsonProperty`
+  - `@JsonCreator`
+- Pentru colecțiile de evenimente sunt returnate obiecte DTO fără componentele interne, evitând serializarea inutilă a întregului agregat.
+
+### 2. Serviciul REST pentru gestionarea evenimentelor
+
+A fost implementată clasa `EventRESTDataService`, care expune operațiile REST pentru resursa `events`.
+
+**Endpoint de bază:**
+`/rest/data/events`
+
+Operații disponibile:
+
+| Metodă HTTP | Endpoint | Descriere |
+|---|---|---|
+| GET | `/rest/data/events` | Returnează lista evenimentelor |
+| GET | `/rest/data/events/{id}` | Returnează detaliile unui eveniment |
+| POST | `/rest/data/events` | Creează un eveniment în starea DRAFT |
+| DELETE | `/rest/data/events/{id}` | Șterge un eveniment dacă regulile de business permit |
+
+Lista evenimentelor poate fi filtrată după:
+- status;
+- ID-ul organizatorului;
+- textul din titlu.
+
+Crearea și ștergerea evenimentelor sunt realizate prin intermediul serviciului de workflow, astfel încât regulile de business să fie respectate.
+
+### 3. Serviciul REST pentru workflow-ul de ticketing
+
+A fost implementată clasa `EventTicketingWorkflowRESTService`, care expune operațiile necesare desfășurării fluxului de gestionare a evenimentelor și biletelor.
+
+**Endpoint de bază:**
+`/rest/service/workflow`
+
+Operațiile disponibile sunt:
+
+- `approveOrganizer` – aprobarea organizatorului;
+- `createDraftEvent` – crearea unui eveniment;
+- `publishEvent` – publicarea evenimentului;
+- `reduceCategoryCapacity` – modificarea capacității unei categorii de bilete;
+- `rescheduleEvent` – reprogramarea evenimentului;
+- `cancelEvent` – anularea evenimentului;
+- `holdSeats` – rezervarea temporară a locurilor;
+- `createOrder` – crearea comenzii;
+- `startPayment` – inițierea procesului de plată;
+- `confirmPayment` – confirmarea plății;
+- `failPayment` – înregistrarea eșecului plății;
+- `expireHolds` – expirarea rezervărilor;
+- `validateTicket` – validarea biletului;
+- `getEventSalesReport` – obținerea raportului de vânzări.
+
+Operațiile care modifică datele utilizează metoda HTTP POST, iar raportul de vânzări este disponibil prin GET.
+
+### 4. Gestionarea excepțiilor REST
+
+A fost implementată clasa `RestExceptionHandler`, utilizând adnotarea `@RestControllerAdvice`.
+
+Aceasta centralizează tratarea excepțiilor și transformarea lor în răspunsuri HTTP corespunzătoare:
+
+| Cod HTTP | Semnificație |
+|---|---|
+| 400 | Eroare de validare |
+| 402 | Plată respinsă |
+| 409 | Conflict – loc indisponibil, limită de bilete sau încălcarea integrității datelor |
+| 422 | Încălcarea unei reguli de business |
+
+Răspunsurile de eroare conțin codul HTTP, tipul excepției și mesajul explicativ.
+
+### 5. Testarea serviciilor REST
+
+Au fost adăugate două clase de testare:
+
+- `Test_EventRESTDataService` – verifică operațiile de creare, listare, citire și ștergere a evenimentelor.
+- `Test_EventTicketingWorkflowRESTService` – verifică fluxul de aprobare a organizatorului, creare și publicare a evenimentului, rezervarea locurilor, plasarea comenzii, plata, validarea biletului, raportarea vânzărilor și anularea evenimentului.
+
+Testele REST utilizează `RestTemplate` pentru transmiterea cererilor HTTP către aplicația Spring Boot.
+
+### Configurare și rulare
+
+Aplicația expune serviciile REST la adresa de bază:
+
+`http://localhost:8088/elide`
+
+Pornirea aplicației:
+
+```bash
+mvn spring-boot:run
+```
+
+Executarea testelor:
+
+```bash
+mvn clean test
+```
+
+**Rezultatul Sprintului 4:** backend-ul a fost extins cu un API REST pentru gestionarea evenimentelor și a fluxului de ticketing, cu serializare JSON, tratarea centralizată a excepțiilor și teste dedicate serviciilor REST.
