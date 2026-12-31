@@ -1,0 +1,331 @@
+@import url("https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&display=swap");
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-brand: #4c1d95;
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: #f4f1f6;
+  --foreground: #1a1621;
+  --card: #ffffff;
+  --card-foreground: #1a1621;
+  --primary: #12022b;
+  --primary-foreground: #fbf9ff;
+  --secondary: #f1edf4;
+  --secondary-foreground: #241e30;
+  --popover: #ffffff;
+  --popover-foreground: #1a1621;
+  --muted: #efebf2;
+  --muted-foreground: #6e677a;
+  --accent: #ede7f5;
+  --accent-foreground: #241e30;
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: #e3dce9;
+  --input: #ddd5e6;
+  --ring: #6d3ad8;
+  --nav-hover: #efebf4;
+  --nav-active: #e9e2f4;
+  --nav-text: #241e30;
+  --nav-icon: #7b7487;
+  --brand-primary: #5a21b6;
+  --sensor-ok: oklch(0.67 0.16 158);
+  --sensor-watch: oklch(0.74 0.16 75);
+  --sensor-offline: oklch(0.64 0.19 25);
+  --sensor-info: oklch(0.62 0.14 235);
+  --sensor-violet: oklch(0.62 0.18 295);
+}
+
+.dark {
+  --background: #17131d;
+  --foreground: #f4f0f9;
+  --card: #201a28;
+  --card-foreground: #f4f0f9;
+  --popover: #201a28;
+  --popover-foreground: #f4f0f9;
+  --primary: #f4f0f9;
+  --primary-foreground: #17131d;
+  --secondary: #2a2333;
+  --secondary-foreground: #f4f0f9;
+  --muted: #282130;
+  --muted-foreground: #b9b2c5;
+  --accent: #31283c;
+  --accent-foreground: #f4f0f9;
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: rgb(255 255 255 / 12%);
+  --input: rgb(255 255 255 / 18%);
+  --ring: #a78bfa;
+  --nav-hover: rgb(255 255 255 / 8%);
+  --nav-active: rgb(167 139 250 / 18%);
+  --nav-text: oklch(0.985 0 0);
+  --nav-icon: oklch(0.708 0 0);
+  --brand-primary: #8b5cf6;
+  --sensor-ok: oklch(0.72 0.16 158);
+  --sensor-watch: oklch(0.78 0.16 75);
+  --sensor-offline: oklch(0.68 0.19 25);
+  --sensor-info: oklch(0.72 0.13 235);
+  --sensor-violet: oklch(0.74 0.16 295);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    background-image:
+      linear-gradient(180deg, rgb(255 255 255 / 0.32), transparent 18rem);
+  }
+
+  .dark body {
+    background-image:
+      linear-gradient(180deg, rgb(255 255 255 / 0.02), transparent 18rem);
+  }
+
+  ::selection {
+    background-color: rgb(76 29 149 / 0.22);
+    color: var(--foreground);
+  }
+
+  ::-moz-selection {
+    background-color: rgb(76 29 149 / 0.22);
+    color: var(--foreground);
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: var(--border);
+    border-radius: 2px;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background-color: var(--muted-foreground);
+  }
+
+  .sensor-map {
+    position: relative;
+    height: 16rem;
+    min-height: 16rem;
+    overflow: hidden;
+    background: var(--muted);
+  }
+
+  @media (min-width: 1024px) {
+    .sensor-map {
+      height: 17rem;
+      min-height: 17rem;
+      flex: 0 0 17rem;
+    }
+  }
+
+  .sensor-map__canvas {
+    position: absolute;
+    inset: 0;
+  }
+
+  .sensor-map__status {
+    position: absolute;
+    left: 0.5rem;
+    top: 0.5rem;
+    z-index: 2;
+    border-radius: var(--radius-sm);
+    background: color-mix(in oklch, var(--background) 88%, transparent);
+    color: var(--foreground);
+    padding: 0.375rem 0.5rem;
+    font-size: 0.75rem;
+    backdrop-filter: blur(12px);
+  }
+
+  .sensor-map__status--error {
+    color: var(--destructive);
+  }
+
+  .sensor-map-marker {
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    place-items: center;
+    border: 2px solid var(--background);
+    border-radius: 999px;
+    background: var(--sensor-marker-color);
+    color: var(--background);
+    font-size: 0.75rem;
+    font-weight: 700;
+    box-shadow: 0 0.5rem 1.2rem color-mix(in oklch, var(--foreground) 22%, transparent);
+    cursor: pointer;
+  }
+
+  .sensor-map-marker[data-selected="true"] {
+    outline: 3px solid color-mix(in oklch, var(--brand-primary) 55%, transparent);
+    outline-offset: 2px;
+  }
+
+  .sensor-map-popup {
+    display: grid;
+    gap: 0.2rem;
+    padding: 0.625rem;
+    color: var(--foreground);
+  }
+
+  .sensor-map-popup span {
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+  }
+
+  .detail-surface {
+    background: color-mix(in oklch, var(--card) 98%, var(--accent) 2%);
+    border: 1px solid color-mix(in oklch, var(--border) 80%, transparent);
+    border-radius: var(--radius-md);
+    box-shadow: 0 1px 2px rgb(17 12 24 / 0.04);
+  }
+
+  .detail-soft {
+    background: color-mix(in oklch, var(--accent) 28%, var(--background) 72%);
+    border-radius: var(--radius-md);
+  }
+
+  .detail-label {
+    color: var(--muted-foreground);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .detail-divider {
+    border-color: color-mix(in oklch, var(--border) 72%, transparent);
+  }
+
+  .app-shell {
+    display: flex;
+    min-height: 0;
+    flex: 1 1 0%;
+    overflow: hidden;
+    background: var(--background);
+    color: var(--foreground);
+  }
+
+  .page-stack {
+    display: grid;
+    width: 100%;
+    min-height: 0;
+    gap: 1rem;
+    padding: 0.9rem;
+  }
+
+  .page-panel {
+    display: flex;
+    min-height: 0;
+    min-width: 0;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 0.85rem;
+    padding-inline: 0.15rem;
+  }
+
+  .page-heading {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .page-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--foreground);
+  }
+
+  .page-subtitle {
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: var(--muted-foreground);
+  }
+
+  .section-block {
+    border: 1px solid color-mix(in oklch, var(--border) 78%, transparent);
+    border-radius: var(--radius-lg);
+    background: color-mix(in oklch, var(--card) 98%, var(--accent) 2%);
+    box-shadow: 0 1px 2px rgb(17 12 24 / 0.05);
+  }
+
+  .section-kicker {
+    color: var(--muted-foreground);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .empty-state {
+    display: grid;
+    min-height: 12rem;
+    place-items: center;
+    border: 1px dashed color-mix(in oklch, var(--border) 82%, transparent);
+    border-radius: var(--radius-lg);
+    background: color-mix(in oklch, var(--card) 96%, var(--muted) 4%);
+    color: var(--muted-foreground);
+    font-size: 0.92rem;
+  }
+}
