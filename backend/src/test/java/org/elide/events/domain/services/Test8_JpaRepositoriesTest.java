@@ -39,7 +39,7 @@ public class Test8_JpaRepositoriesTest extends AbstractDomainTest {
     public void entityManagerFactoryIsConnectedToTheDatabase() {
         assertTrue(entityManagerFactory.isOpen());
         // Event, TicketType, EventSeat, Venue, Hall, Seat, UserAccount, SeatHold, SeatHoldItem, Order, OrderItem, Ticket
-        assertEquals(12, entityManagerFactory.getMetamodel().getEntities().size());
+        assertEquals(26, entityManagerFactory.getMetamodel().getEntities().size());
 
         String database = transactionManager.inTransaction(() -> (String) transactionManager.currentEntityManager()
                 .createNativeQuery("select current_database()").getSingleResult());
