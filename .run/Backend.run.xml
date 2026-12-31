@@ -1,0 +1,11 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Backend" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="org.elide.events.ElideEventsApplication" />
+    <module name="elide-events-backend" />
+    <envs>
+      <env name="ADMIN_EMAIL" value="admin@elide.test" />
+      <env name="ADMIN_PASSWORD" value="Admin#12345" />
+    </envs>
+    <method v="2"><option name="Make" enabled="true" /></method>
+  </configuration>
+</component>

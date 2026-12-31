@@ -1,0 +1,32 @@
+databases:
+  - name: elide-db
+    plan: free
+
+services:
+  - type: web
+    name: elide-events
+    runtime: docker
+    plan: free
+    autoDeploy: false # only the GitHub Actions pipeline deploys, after the tests pass
+    healthCheckPath: /rest/health
+    envVars:
+      - key: DB_HOST
+        fromDatabase: { name: elide-db, property: host }
+      - key: DB_PORT
+        fromDatabase: { name: elide-db, property: port }
+      - key: DB_NAME
+        fromDatabase: { name: elide-db, property: database }
+      - key: DB_USER
+        fromDatabase: { name: elide-db, property: user }
+      - key: DB_PASSWORD
+        fromDatabase: { name: elide-db, property: password }
+      - key: JWT_SECRET
+        generateValue: true
+      - key: APP_PUBLIC_URL
+        sync: false
+      - key: PAYMENT_SIMULATOR # "true" only for a demonstration: tickets are issued without money
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
